@@ -84,3 +84,97 @@ int fives = CountFives(grades);
 
 Console.WriteLine($"Средний балл: {average}");
 Console.WriteLine($"Количество пятёрок: {fives}");
+
+
+PrintDivider();
+Console.WriteLine("Список группы ПКС-21");
+PrintDivider();
+Console.WriteLine("Лабораторная работа №13");
+PrintDivider();
+
+void PrintDivider()
+{
+    Console.WriteLine("====================");
+}
+
+
+
+PrintPerson("Мария", 19);
+PrintPerson("Дмитрий", 21);
+PrintPerson("Полина", 18);
+
+void PrintPerson(string name, int age)
+{
+    Console.WriteLine($"{name} ({age} лет) — студент группы");
+}
+
+
+
+Console.Write("Введите свою фамилию: ");
+string surname = Console.ReadLine()!.Trim();
+
+if (string.IsNullOrEmpty(surname)) {
+    Console.WriteLine("Фамилия не введена. Завершение работы.");
+    return;
+}
+
+Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear);
+
+var assigned = Enumerable.Range(1, 10)
+    .OrderBy(_ => rnd.Next())
+    .Take(2)
+    .OrderBy(x => x)
+    .ToList();
+
+Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}");
+
+
+
+Console.Write("Введите первую строку: ");
+string first = Console.ReadLine()!;
+
+Console.Write("Введите вторую строку: ");
+string second = Console.ReadLine()!;
+
+PrintSeparator();
+Console.WriteLine(first);
+PrintSeparator();
+Console.WriteLine(second);
+PrintSeparator();
+
+void PrintSeparator()
+{
+    Console.WriteLine("* * * * * * * * * *");
+}
+
+
+
+Console.Write("Введите слово: ");
+string word = Console.ReadLine()!;
+
+if (IsPalindrome(word))
+{
+    Console.WriteLine("Это палиндром");
+}
+else
+{
+    Console.WriteLine("Это не палиндром");
+}
+
+bool IsPalindrome(string word)
+{
+    string lower = word.ToLower();
+    int left = 0;
+    int right = lower.Length - 1;
+
+    while (left < right)
+    {
+        if (lower[left] != lower[right])
+        {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}
